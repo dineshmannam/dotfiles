@@ -107,6 +107,7 @@ on-mode-changed = []
     # (like in i3)
     alt-enter = 'exec-and-forget open -n /Applications/WezTerm.app'
     alt-shift-enter = 'exec-and-forget open ~'
+    alt-shift-d = 'exec-and-forget open ~/Downloads'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
     alt-slash = 'layout tiles horizontal vertical'
