@@ -50,6 +50,8 @@ brew "k9s"  # terminal UI for clusters
 brew "python@3.12"
 brew "uv"
 brew "node"
+brew "go"  # Mason builds gopls, goimports and gofumpt with go install
+brew "golangci-lint"  # Go linter on the shell PATH; Mason installs it only for Neovim
 brew "fnm"  # per-folder Node versions from .nvmrc
 brew "pyenv"  # per-folder Python versions from .python-version
 brew "sf"
