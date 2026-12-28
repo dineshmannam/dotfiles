@@ -8,7 +8,7 @@ The structure of each package is the same as the structure of `$HOME`.
 | Package | Target | Contents |
 | --- | --- | --- |
 | `zsh` | `~/.zshenv`, `~/.config/zsh/` | The zsh configuration (`ZDOTDIR=~/.config/zsh`). Topic files are in `conf.d/`. The prompt is Powerlevel10k Lean. |
-| `nvim` | `~/.config/nvim/` | LazyVim with the Python, Terraform, YAML, JSON, Markdown and TypeScript extras. |
+| `nvim` | `~/.config/nvim/` | LazyVim with the Go, Python, Terraform, YAML, JSON, Markdown and TypeScript extras, and the test extra. Go tests run with `-race`. |
 | `aerospace` | `~/.config/aerospace/` | The AeroSpace tiling window manager. |
 | `wezterm` | `~/.config/wezterm/` | The WezTerm terminal. It uses the Rosé Pine Moon colors, Hack Nerd Font and a transparent background. A window that does not have focus fades. |
 | `herdr` | `~/.config/herdr/` | The herdr terminal multiplexer. It sets the key bindings for splits, panes and workspaces. |
