@@ -8,7 +8,10 @@ config-version = 2
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 # borders (brew: felixkratz/formulae/borders) outlines the focused window
 after-startup-command = [
-  'exec-and-forget /opt/homebrew/bin/borders active_color=0xff0a84ff inactive_color=0x00000000 width=8.0'
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0xff0a84ff inactive_color=0x00000000 width=8.0',
+  'layout --workspace REC1 --root accordion',
+  'layout --workspace REC2 --root accordion',
+  'layout --workspace REC3 --root accordion'
 ]
 
 # Start AeroSpace at login
@@ -51,7 +54,7 @@ automatically-unhide-macos-hidden-apps = false
 # This config version is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
 # Left-hand workspaces: alt + 1-5 and alt + q/w/e/r/t
-persistent-workspaces = ["1", "2", "3", "4", "5", "Q", "W", "E", "R", "T"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "Q", "W", "E", "R", "T", "REC1", "REC2", "REC3"]
 
 # A callback that runs every time binding mode changes
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -161,6 +164,16 @@ on-mode-changed = []
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
     alt-shift-semicolon = 'mode service'
 
+    # Recording workspaces. Hyper here means Control+Option+Command, with no Shift.
+    # Jumping to a recording workspace also enters recording mode.
+    ctrl-alt-cmd-1 = ['workspace REC1', 'mode recording', 'exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" enter']
+    ctrl-alt-cmd-2 = ['workspace REC2', 'mode recording', 'exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" enter']
+    ctrl-alt-cmd-3 = ['workspace REC3', 'mode recording', 'exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" enter']
+    ctrl-alt-cmd-shift-1 = 'move-node-to-workspace REC1'
+    ctrl-alt-cmd-shift-2 = 'move-node-to-workspace REC2'
+    ctrl-alt-cmd-shift-3 = 'move-node-to-workspace REC3'
+    ctrl-alt-cmd-r = ['exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" exit', 'mode main']
+
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
@@ -176,3 +189,13 @@ on-mode-changed = []
     alt-shift-j = ['join-with down', 'mode main']
     alt-shift-k = ['join-with up', 'mode main']
     alt-shift-l = ['join-with right', 'mode main']
+
+# Recording binding mode. Daily alt shortcuts are inactive here so a stray
+# keystroke cannot rearrange windows during a take.
+# REC1 is the code workspace, REC2 is the browser workspace, REC3 is tldraw.
+[mode.recording.binding]
+    ctrl-alt-cmd-1 = ['workspace REC1', 'exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" enter']
+    ctrl-alt-cmd-2 = ['workspace REC2', 'exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" enter']
+    ctrl-alt-cmd-3 = ['workspace REC3', 'exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" enter']
+    ctrl-alt-cmd-r = ['exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" exit', 'mode main']
+    esc = ['exec-and-forget "$HOME/.config/aerospace/recording-mode.sh" exit', 'mode main']
